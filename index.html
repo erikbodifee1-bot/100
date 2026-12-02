@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F6F4EE">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>100</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ground:#F6F4EE;--ink:#1B2B27;--muted:#55625D;--accent:#1F6F5C;--soft:#DCEFE8;--softink:#14513F;--amber:#FBE9C8;--amberink:#6B4510;--red:#F6D9D3;--redink:#7A2A1D;--track:#E9E5D9;--line:#E6E1D4;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--ground);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;font-size:16px}
+body{max-width:480px;margin:0 auto;min-height:100vh}
+main{padding:28px 20px 100px;display:flex;flex-direction:column;gap:14px}
+h1{margin:2px 0 0;font-size:30px;font-weight:700;letter-spacing:-.5px}
+h2{margin:0;font-size:16px}
+.sub{font-size:14px;color:var(--muted)}
+.card{background:var(--card);border-radius:22px;padding:18px 20px;border:1px solid var(--line)}
+.card.green{background:var(--accent);color:#fff;border:0}
+.card.soft{background:var(--soft);border:0}
+.card.amber{background:var(--amber);color:var(--amberink);border:0}
+.lbl{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.3px;text-transform:uppercase}
+.big{font-size:44px;font-weight:700;letter-spacing:-1.5px;line-height:1.1}
+.mid{font-size:34px;font-weight:700;letter-spacing:-1px;line-height:1.15}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;border-radius:999px;padding:5px 12px;background:var(--soft);color:var(--softink)}
+.pill i{width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block}
+.pill.amber{background:var(--amber);color:var(--amberink)}.pill.amber i{background:#D18A1F}
+.pill.red{background:var(--red);color:var(--redink)}.pill.red i{background:#C0452F}
+.bar{height:10px;border-radius:999px;background:var(--track);overflow:hidden;position:relative}
+.bar>div{height:100%;background:var(--accent);border-radius:999px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.mt{margin-top:10px}.mt2{margin-top:16px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;background:var(--accent);color:#fff;font:700 16px 'DM Sans',system-ui,sans-serif;border:0;width:100%;text-decoration:none;cursor:pointer}
+.btn.ghost{background:#EDE9DD;color:var(--ink)}
+.btn.small{min-height:40px;font-size:14px;width:auto;padding:0 16px}
+a{color:inherit;text-decoration:none}
+.link{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 20px;border-radius:18px;background:#EDE9DD;font-weight:700;font-size:15px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;height:72px;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--muted);font-size:11px;font-weight:500}
+nav a.on{color:var(--accent);font-weight:700}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.weeks{display:flex;gap:8px}
+.weeks div{flex:1;border-radius:14px;background:#fff;border:1px solid var(--line);padding:8px 4px;text-align:center}
+.weeks small{display:block;font-size:11px;font-weight:700;color:var(--muted)}
+.weeks b{font-size:13px}
+.weeks .done{background:var(--soft);border-color:var(--soft)}.weeks .done small,.weeks .done b{color:var(--softink)}
+.weeks .now{background:var(--accent);border-color:var(--accent)}.weeks .now small,.weeks .now b{color:#fff}
+.chk{display:flex;align-items:center;gap:14px;padding:14px 16px;border-bottom:1px solid #EEEADF;min-height:44px}
+.chk:last-child{border-bottom:0}
+.chk input{width:24px;height:24px;accent-color:var(--accent);flex-shrink:0}
+.chk b{display:block;font-size:16px}.chk span span{display:block;font-size:13px;color:var(--muted)}
+.list{padding:0;overflow:hidden}
+.m{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.m .t{display:flex;justify-content:space-between;font-size:14px}
+.mark{position:absolute;top:-3px;width:3px;height:16px;background:var(--ink);border-radius:2px}
+.bar.tall{height:12px;overflow:visible}
+.grad{height:12px;border-radius:999px;background:linear-gradient(90deg,#5B8DB8,#E4DFCF,#E8A33D);position:relative}
+.dot{position:absolute;top:-4px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.step{display:flex;align-items:center;justify-content:center;gap:20px}
+.step button{width:56px;height:56px;border-radius:50%;border:0;background:#EDE9DD;font:700 28px 'DM Sans';color:var(--ink)}
+.step b{font-size:44px;min-width:70px;text-align:center}
+input[type=text],input[type=number],input[type=date],textarea,select{width:100%;font:16px 'DM Sans',system-ui;padding:10px 12px;border:1px solid #D9D4C5;border-radius:12px;background:#fff;color:var(--ink)}
+textarea{min-height:90px}
+label.f{display:block;font-size:13px;color:var(--muted);margin-top:10px}
+.sm{font-size:13px;color:var(--muted);line-height:1.45}
+details summary{font-weight:700;cursor:pointer;min-height:32px;display:flex;align-items:center}
+.prow{display:grid;grid-template-columns:1fr 90px 64px;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.prow input{padding:8px;font-size:14px}
+.opt{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid #EEEADF;min-height:48px}
+.opt:last-child{border:0}.opt input{width:22px;height:22px;accent-color:var(--accent)}
+.tog{display:flex;gap:10px;font-size:12px;color:var(--muted);align-items:center;flex-wrap:wrap}
+.tog label{display:flex;gap:4px;align-items:center}
+.brief{background:var(--amber);color:var(--amberink);border-radius:22px;padding:16px 20px}
+.brief b{display:block;margin-bottom:4px}
+@media (prefers-color-scheme:dark){html,body{color-scheme:light}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav" aria-label="Hoofdmenu"></nav>
+<script>
+'use strict';
+var KEY='honderd.v1';
+var NOW=function(){return window.__now?new Date(window.__now):new Date()};
+var pad=function(n){return(n<10?'0':'')+n};
+var iso=function(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+var pISO=function(s){return new Date(s+'T12:00:00')};
+var mKey=function(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)};
+var eur=function(n){return'€'+Math.round(n).toLocaleString('nl-NL')};
+var pct1=function(n){return(Math.round(n*10)/10).toString().replace('.',',')};
+var r5=function(x){return Math.round(x/5)*5};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var num=function(v,d){var n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:d};
+
+function seed(){
+  var P=function(id,naam,groep,waarde,doel){return{id:id,naam:naam,groep:groep,waarde:waarde,doelPct:doel}};
+  return{v:1,
+    profiel:{naam:'Erik',startDatum:'2026-12-02',startVermogen:3376,doel:100000,jaren:12,inlegBasis:250,inlegNaRook:450,rookStop:'2027-06-01',bufferDoel:1500,bufferMaand:50,potje:50,potjeNa:100,pakjesprijs:13,rookBasis:20,drawdown:20,inlegDelta:0,rendement:8},
+    pos:[
+      P('world','iShares Core MSCI World','kern',489.42,22),P('sp500','S&P 500','kern',412.24,8),P('em','Emerging Markets IMI','kern',194.78,7),
+      P('small','World Small-Cap','kern',108.91,5),P('europe','Europe','kern',107.22,4),P('japan','Japan IMI','kern',103.54,3),P('pacific','Pacific ex Japan','kern',103.04,3),
+      P('health','Health Care','sector',229.80,5),P('defence','Europe Defence','sector',106.52,3),
+      P('siemens','Siemens Energy','aandeel',157.44,4),P('besi','BESI','aandeel',144.95,3),P('bloom','Bloom Energy','aandeel',190.02,3),
+      P('sol','Solana (SOL)','crypto',224,5),P('xrp','XRP','crypto',101,4),P('link','Chainlink (LINK)','crypto',0,4),P('aave','AAVE','crypto',0,4),
+      P('avax','Avalanche (AVAX)','crypto',0,3),P('hype','Hyperliquid (HYPE)','crypto',0,3),P('tao','Bittensor (TAO)','crypto',0,3),
+      P('inj','Injective (INJ)','crypto',104,2),P('aero','Aerodrome (AERO)','crypto',0,1),P('rose','Oasis (ROSE)','crypto',59,1)],
+    potje:540,buffer:0,maanden:{},rook:{},checks:{},
+    markt:{angst:null,angstAuto:false,btcOnderTop40:false,btcOnder200:false,btcBinnen10Top:false,btcBoven2x200:false,munt50:{},munt3x:{}},
+    hoogste:3376,brief:'Geen paniek. Dit is niet erg, dit hoort erbij. Een daling is een kans: buy the dip. Ik blijf inleggen zoals gepland.'};
+}
+function migrate(o){var d=seed();for(var k in d){if(o[k]===undefined)o[k]=d[k]}
+  for(var k2 in d.profiel){if(o.profiel[k2]===undefined)o.profiel[k2]=d.profiel[k2]}
+  for(var k3 in d.markt){if(o.markt[k3]===undefined)o.markt[k3]=d.markt[k3]}return o}
+var S;
+function load(){try{var r=localStorage.getItem(KEY);if(r)return migrate(JSON.parse(r))}catch(e){}return seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+S=load();
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+
+/* ---------- berekeningen ---------- */
+function monthsBetween(a,b){var x=pISO(a),y=pISO(b);return(y.getFullYear()-x.getFullYear())*12+(y.getMonth()-x.getMonth())}
+function belegd(){var t=S.potje;S.pos.forEach(function(p){t+=p.waarde});return t}
+function totaal(){return belegd()+S.buffer}
+function groepWaarde(g){var t=g==='crypto'?S.potje:0;S.pos.forEach(function(p){if(p.groep===g)t+=p.waarde});return t}
+function groepDoel(g){var t=0;S.pos.forEach(function(p){if(p.groep===g)t+=p.doelPct});return t}
+function simulate(extra){
+  var p=S.profiel,stopM=monthsBetween(p.startDatum,p.rookStop)+(extra||0);
+  var mi=Math.pow(1+p.rendement/100,1/12)-1,mb=Math.pow(1.02,1/12)-1,inv=p.startVermogen,buf=0,out=[p.startVermogen];
+  for(var m=0;m<p.jaren*12;m++){
+    var tot=(m<stopM?p.inlegBasis:p.inlegNaRook)+(p.inlegDelta||0);
+    var b=buf<p.bufferDoel?Math.min(p.bufferMaand,p.bufferDoel-buf):0;
+    inv=inv*(1+mi)+(tot-b);buf=buf*(1+mb)+b;out.push(inv+buf)}
+  return out}
+function monthsElapsed(){return Math.max(0,(NOW()-pISO(S.profiel.startDatum))/(86400000*30.4375))}
+function schemaNu(){var s=simulate(0),m=monthsElapsed(),i=Math.min(Math.floor(m),s.length-2),f=Math.min(1,m-i);return s[i]+(s[i+1]-s[i])*f}
+function status(){var r=totaal()/schemaNu();
+  if(r>=1.03)return{t:'Voor op schema',c:''};if(r>=.97)return{t:'Op schema',c:''};
+  if(r>=.9)return{t:'Iets achter',c:'amber'};return{t:'Ver achter',c:'red'}}
+function yearsLeft(){var m=Math.max(0,S.profiel.jaren*12-Math.floor(monthsElapsed())),y=Math.floor(m/12),r=m%12;
+  return y>0?'nog '+y+' jaar'+(r?' en '+r+' mnd':''):'nog '+r+' mnd'}
+function ranking(groepen){var b=belegd();return S.pos.filter(function(p){return groepen.indexOf(p.groep)>=0&&p.doelPct>0}).map(function(p){return{p:p,t:p.doelPct/100*b-p.waarde}}).sort(function(a,b2){return b2.t-a.t})}
+function posById(id){for(var i=0;i<S.pos.length;i++)if(S.pos[i].id===id)return S.pos[i]}
+function share(p){return belegd()?p.waarde/belegd()*100:0}
+function weekNr(){return Math.min(4,Math.floor((NOW().getDate()-1)/7)+1)}
+
+/* maandplan */
+function maandInleg(key){var p=S.profiel,stop=p.rookStop.slice(0,7);return(key>=stop?p.inlegNaRook:p.inlegBasis)+(p.inlegDelta||0)}
+function ensurePlan(){
+  var key=mKey(NOW());if(S.maanden[key])return S.maanden[key];
+  var p=S.profiel,tot=maandInleg(key),pot=key>=p.rookStop.slice(0,7)?p.potjeNa:p.potje;
+  var buf=Math.max(0,Math.min(p.bufferMaand,p.bufferDoel-S.buffer)),rest=tot-pot-buf,w;
+  if(buf>0){var a=r5(rest/2);w=[{t:'buffer',b:buf},{t:'fonds',b:a},{t:'fonds',b:rest-a},{t:'potje',b:pot}]}
+  else{var a2=r5(rest/3),a3=r5(rest/3);w=[{t:'fonds',b:a2},{t:'fonds',b:a3},{t:'fonds',b:rest-a2-a3},{t:'potje',b:pot}]}
+  S.maanden[key]={inleg:tot,ob:false,weken:w.map(function(x){return{t:x.t,b:x.b,gedaan:false,doel:null,cc:null}})};
+  save();return S.maanden[key]}
+function fondsKeuze(plan,idx){
+  var used=[];plan.weken.forEach(function(w,i){if(i!==idx&&w.t==='fonds'&&w.doel)used.push(w.doel)});
+  var rk=ranking(['kern']);for(var i=0;i<rk.length;i++)if(used.indexOf(rk[i].p.id)<0)return rk[i];return rk[0]}
+function focusWeek(plan){var cur=weekNr();for(var i=0;i<cur;i++)if(!plan.weken[i].gedaan)return i;return cur-1}
+function wLabel(w){return w.t==='buffer'?'Buffer':w.t==='potje'?'Potje':'Fonds'}
+
+/* crypto */
+function koop(){
+  var m=S.markt,rk=ranking(['crypto']),tgt=rk[0]?rk[0].p:null,items=[];
+  items.push({ok:m.btcOnderTop40,t:'BTC staat 40% of meer onder zijn top'});
+  items.push({ok:m.btcOnder200,t:'BTC staat onder zijn 200-daags gemiddelde'});
+  items.push({ok:m.angst!=null&&m.angst<=25,t:'Angst-index is 25 of lager'+(m.angst!=null?' (nu '+m.angst+')':'')});
+  items.push({ok:!!(tgt&&m.munt50[tgt.id]),t:'De munt'+(tgt?' ('+tgt.naam+')':'')+' staat zelf 50% onder zijn top'});
+  var sc=items.filter(function(i){return i.ok}).length,pc=[0,0,.05,.10,.20][sc];
+  return{items:items,score:sc,tgt:tgt,pct:pc,bedrag:Math.round(pc*S.potje)}}
+function verkoop(){
+  var m=S.markt,coins=S.pos.filter(function(p){return p.groep==='crypto'});
+  var any3=coins.some(function(p){return p.waarde>0&&m.munt3x[p.id]});
+  var items=[{ok:m.btcBoven2x200,t:'BTC staat meer dan 2× boven zijn 200-daags gemiddelde'},{ok:m.angst!=null&&m.angst>=75,t:'Angst-index is 75 of hoger'+(m.angst!=null?' (nu '+m.angst+')':'')},{ok:m.btcBinnen10Top,t:'BTC staat binnen 10% van zijn top'},{ok:any3,t:'Een munt is ×3 sinds je instap'}];
+  var sc=items.filter(function(i){return i.ok}).length,pc=[0,0,.02,.05,.10][sc];
+  var ct=0;coins.forEach(function(p){ct+=p.waarde});
+  return{items:items,score:sc,pct:pc,bedrag:Math.round(pc*ct)}}
+function fase(){var m=S.markt,v=verkoop();
+  if(v.score>=2||m.btcBoven2x200)return{n:'Oververhit',doel:15};
+  if(m.btcBinnen10Top||(m.angst!=null&&m.angst>=60))return{n:'Bull',doel:20};
+  if(m.btcOnder200||m.btcOnderTop40)return{n:'Accumulatie',doel:30};
+  return{n:'Herstel',doel:25}}
+function ccActie(){var k=koop(),v=verkoop();
+  if(k.score>=2&&v.score>=2)return{type:'conflict',tekst:'Koop- én verkoopsignaal tegelijk: deze week niets doen.'};
+  if(k.score>=2&&k.bedrag>=10&&k.tgt)return{type:'koop',bedrag:k.bedrag,doel:k.tgt.id,tekst:eur(k.bedrag)+' ('+Math.round(k.pct*100)+'% van het potje) naar '+k.tgt.naam.replace(/ \(.*\)/,'')};
+  if(v.score>=2&&v.bedrag>=10)return{type:'verkoop',bedrag:v.bedrag,tekst:'Verkoop '+eur(v.bedrag)+' crypto ('+Math.round(v.pct*100)+'%): deels ETF\'s, deels potje'};
+  return{type:'niets',tekst:'Niets te doen deze week (koop '+k.score+' · verkoop '+v.score+')'}}
+
+/* roken */
+function allowed(d){var p=S.profiel,a=pISO(p.startDatum),b=pISO(p.rookStop),span=(b-a)/86400000;if(span<=0)return 0;
+  return Math.max(0,Math.round(p.rookBasis*(1-((d-a)/86400000)/span)))}
+function rookTelling(d){var v=S.rook[iso(d)];return v===undefined?null:v}
+function bespaardMaand(){var key=mKey(NOW()),t=0,p=S.profiel;for(var k in S.rook){if(k.slice(0,7)===key)t+=Math.max(0,p.rookBasis-S.rook[k])*p.pakjesprijs/20}return t}
+
+/* ---------- widget ---------- */
+function pushWidget(){try{var st=status(),pr=Math.min(100,totaal()/S.profiel.doel*100);
+  var plan=ensurePlan(),done=plan.weken.filter(function(w){return w.gedaan}).length;
+  var data={pct:Math.round(pr*10)/10,status:st.t,kleur:st.c==='red'?'red':st.c==='amber'?'amber':'green',weken:done,jaren:yearsLeft()};
+  if(window.Android&&window.Android.setWidgetData)window.Android.setWidgetData(JSON.stringify(data))}catch(e){}}
+
+/* ---------- views ---------- */
+var ICON={
+ home:'<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
+ bars:'<path d="M5 20V10M12 20V4M19 20v-7"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/>',
+ coin:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/>',
+ leaf:'<path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14zM5 19l7-7"/>'};
+function nav(r){var t=[['vandaag','Vandaag','home'],['meters','Meters','bars'],['opdracht','Opdracht','list'],['crypto','Crypto','coin'],['roken','Roken','leaf']];
+  return t.map(function(x){return'<a href="#'+x[0]+'" class="'+(r===x[0]?'on':'')+'"'+(r===x[0]?' aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[x[2]]+'</svg>'+x[1]+'</a>'}).join('')}
+function chev(){return'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'}
+function pill(st){return'<span class="pill '+st.c+'"><i></i>'+(st.t==='Op schema'||st.t==='Voor op schema'?'Je ligt '+st.t.toLowerCase():st.t==='Iets achter'?'Je ligt iets achter':'Je ligt ver achter')+'</span>'}
+
+function vVandaag(){
+  var p=S.profiel,tot=totaal(),pr=Math.min(100,tot/p.doel*100),st=status(),plan=ensurePlan(),fi=focusWeek(plan),w=plan.weken[fi],cc=ccActie();
+  var h='<div class="row" style="align-items:flex-start"><div><div class="sub">Hoi '+esc(p.naam)+'</div><h1>Vandaag</h1></div><a href="#instellingen" aria-label="Instellingen" style="padding:8px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#55625D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div>';
+  if(S.hoogste>0&&tot<=S.hoogste*(1-p.drawdown/100))h+='<div class="brief"><b>Even lezen, van jezelf:</b>'+esc(S.brief)+'</div>';
+  h+='<div class="card">'+pill(st)+'<div class="sub mt2">Totaal vermogen</div><div class="big">'+eur(tot)+'</div><div class="bar mt2"><div style="width:'+Math.max(1,pr)+'%"></div></div><div class="row mt sub"><span>'+pct1(pr)+'% van '+eur(p.doel)+'</span><span>'+yearsLeft()+'</span></div><div class="sm mt">Schema nu: '+eur(schemaNu())+'</div></div>';
+  h+='<div class="card"><div class="lbl">Deze week · week '+(fi+1)+' van 4</div>';
+  if(w.gedaan&&fi===weekNr()-1)h+='<div style="font-size:19px;font-weight:700;margin-top:6px">Deze week is klaar ✓</div><div class="sub">Volgende opdracht komt volgende week.</div>';
+  else h+='<div style="font-size:19px;font-weight:700;margin-top:6px">'+esc(wTekst(plan,fi))+'</div>';
+  h+='<div class="sub" style="margin-top:2px">'+esc(cc.type==='niets'?'Crypto-check: niets te doen':'Plus een crypto-check: '+cc.tekst)+'</div><a class="btn mt2" href="#opdracht">Bekijk de weekopdracht</a></div>';
+  h+='<div style="display:flex;gap:12px"><a href="#roken" class="card" style="flex:1;padding:16px"><div class="lbl">Roken</div><div style="margin-top:6px;font-size:26px;font-weight:700">'+(rookTelling(NOW())!==null?rookTelling(NOW()):allowed(NOW()))+' <span style="font-size:14px;font-weight:500;color:#55625D">van '+p.rookBasis+'</span></div><div class="sm">Bespaard deze maand</div><div style="font-weight:700">'+eur(bespaardMaand())+'</div></a>';
+  var f=fase(),k=koop();
+  h+='<a href="#crypto" class="card" style="flex:1;padding:16px"><div class="lbl">Crypto</div><div style="margin-top:6px;font-size:20px;font-weight:700">'+f.n+'</div><div class="sm" style="margin-top:2px">Angst-index <b style="color:#1B2B27">'+(S.markt.angst!=null?S.markt.angst:'–')+'</b></div><div class="sm">Koop-score <b style="color:#1B2B27">'+k.score+' van 4</b></div></a></div>';
+  h+='<a class="link" href="#maandcheck"><span>Eind van de maand: maandcheck</span>'+chev()+'</a>';
+  return h}
+function wTekst(plan,i){var w=plan.weken[i];
+  if(w.t==='buffer')return eur(w.b)+' naar je buffer';
+  if(w.t==='potje')return eur(w.b)+' naar het crypto-potje';
+  var k=w.doel?posById(w.doel):fondsKeuze(plan,i).p;return eur(w.b)+' in '+k.naam}
+
+function vOpdracht(){
+  var plan=ensurePlan(),cur=weekNr(),fi=focusWeek(plan),w=plan.weken[fi],cc=ccActie(),key=mKey(NOW());
+  var mnd=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'][NOW().getMonth()];
+  var h='<div><div class="sub">'+mnd[0].toUpperCase()+mnd.slice(1)+' · week '+(fi+1)+' van 4</div><h1>Weekopdracht</h1></div><div class="weeks" aria-label="De vier weken van deze maand">';
+  plan.weken.forEach(function(x,i){var c=x.gedaan?'done':i===fi?'now':'';h+='<div class="'+c+'"><small>Week '+(i+1)+(i===fi?' · nu':'')+'</small><b>'+wLabel(x)+(x.gedaan?' ✓':'')+'</b></div>'});
+  h+='</div>';
+  var t=w.t==='fonds'?(w.doel?posById(w.doel):fondsKeuze(plan,fi).p):null;
+  h+='<div class="card green"><div style="font-size:14px;opacity:.9">Deze week inleggen</div><div class="big" style="font-size:42px">'+eur(w.b)+'</div><div style="margin-top:4px;font-size:15px;font-weight:700">'+(t?esc(t.naam):w.t==='buffer'?'Eigen buffer (spaarrekening)':'Crypto-potje (spaarrekening)')+'</div><div style="margin-top:2px;font-size:13px;opacity:.9">'+(t?'Bux · het fonds dat het verst onder doel zit':w.t==='buffer'?'Eerst een buffer van '+eur(S.profiel.bufferDoel):'Cash klaarzetten voor de volgende dip')+'</div></div>';
+  h+='<div class="card list">';
+  if(fi===0||!plan.ob)h+='<label class="chk"><input type="checkbox" '+(plan.ob?'checked':'')+' onchange="A.ob()"><span><b>Boek '+eur(plan.inleg)+' over naar je spaarpotje</b><span>Eerste stap van de maand, daarna voer je wekelijks uit</span></span></label>';
+  h+='<label class="chk"><input type="checkbox" '+(w.gedaan?'checked':'')+' onchange="A.week('+fi+')"><span><b>'+esc(wTekst(plan,fi))+'</b><span>'+(w.t==='fonds'?'Open Bux, koop, vink af':w.t==='buffer'?'Zet over, vink af':'Zet over, vink af')+'</span></span></label>';
+  if(cc.type==='koop'||cc.type==='verkoop'||(w.cc&&w.cc.gedaan)){var d=w.cc&&w.cc.gedaan;
+    h+='<label class="chk"><input type="checkbox" '+(d?'checked':'')+' onchange="A.cc('+fi+')"><span><b>Crypto-check: '+esc(d?w.cc.tekst:cc.tekst)+'</b><span>'+(cc.type==='verkoop'&&!d?'Verkoop, vink af en boek de opbrengst zelf bij':'Alleen omdat de koop-score '+koop().score+' van 4 is')+'</span></span></label>'}
+  else h+='<div class="chk"><span><b>Crypto-check</b><span>'+esc(cc.tekst)+'</span></span></div>';
+  h+='</div>';
+  var rk=ranking(['kern']);
+  h+='<div class="card"><div style="font-size:14px;font-weight:700">Waarom deze?</div><div class="sm mt" style="font-size:14px">'+(t?esc(t.naam)+' zit op '+pct1(share(t))+'% van je vermogen en moet naar '+t.doelPct+'%. ':'')+'De maand telt samen '+eur(plan.inleg)+': '+plan.weken.map(function(x){return(x.t==='buffer'?'buffer':x.t==='potje'?'het potje':'een fonds')+' '+eur(x.b)}).join(', ')+'.</div></div>';
+  if(cur>fi+1&&!w.gedaan)h+='<div class="card amber">Je loopt een weekje achter. Geen probleem: doe deze eerst, dan de rest.</div>';
+  h+='<div class="sm">Fonds-volgorde nu: '+rk.slice(0,3).map(function(x){return esc(x.p.naam)}).join(' → ')+'</div>';
+  return h}
+
+function vMeters(){
+  var p=S.profiel,tot=totaal(),pr=Math.min(100,tot/p.doel*100),b=belegd(),st=status(),y=simulate(0);
+  var h='<div><div class="sub">Waar sta je?</div><h1>Meters</h1></div>';
+  h+='<div class="card"><div class="row"><span class="lbl">Richting '+eur(p.doel)+'</span>'+pill(st)+'</div>'+chart(y)+'<div class="row sub"><span>Jij: <b style="color:#1B2B27">'+eur(tot)+'</b></span><span>Schema: <b style="color:#1B2B27">'+eur(schemaNu())+'</b></span></div></div>';
+  [['kern','Kern (ETF\'s)'],['sector','Sectoren'],['aandeel','Losse aandelen'],['crypto','Crypto']].forEach(function(g){
+    var w=groepWaarde(g[0]),a=b?w/b*100:0,d=groepDoel(g[0]),mx=Math.max(a,d,1)*1.15;
+    h+='<div class="card"><div class="row"><b>'+g[1]+'</b><span class="sub">'+eur(w)+'</span></div><div class="bar tall mt"><div style="width:'+(a/mx*100)+'%"></div><span class="mark" style="left:'+(d/mx*100)+'%"></span></div><div class="row sm mt"><span>Nu <b style="color:#1B2B27">'+pct1(a)+'%</b></span><span>Doel '+d+'%'+(g[0]==='crypto'?' (max 33%)':'')+'</span></div></div>'});
+  var bp=Math.min(100,S.buffer/p.bufferDoel*100);
+  h+='<div class="card"><div class="row"><b>Eigen buffer</b><span class="sub">'+eur(S.buffer)+' van '+eur(p.bufferDoel)+'</span></div><div class="bar mt"><div style="width:'+bp+'%"></div></div></div>';
+  var ra=rookTelling(NOW());
+  h+='<div class="card"><div class="row"><b>Roken</b><span class="sub">'+(ra!==null?ra:'–')+' vandaag · doel '+allowed(NOW())+'</span></div><div class="bar mt"><div style="width:'+Math.min(100,(p.rookBasis-(ra!==null?ra:p.rookBasis))/p.rookBasis*100)+'%"></div></div><div class="sm mt">Bespaard deze maand: '+eur(bespaardMaand())+'</div></div>';
+  h+='<details class="card"><summary>Alle posities</summary>'+S.pos.map(function(x){return'<div class="row sm mt"><span>'+esc(x.naam)+'</span><span><b style="color:#1B2B27">'+eur(x.waarde)+'</b> · '+pct1(share(x))+'% / '+x.doelPct+'%</span></div>'}).join('')+'<div class="row sm mt"><span>Crypto-potje</span><b style="color:#1B2B27">'+eur(S.potje)+'</b></div></details>';
+  h+='<a class="btn" href="#standen">Standen bijwerken</a>';
+  return h}
+function chart(y){var W=340,H=140,mx=Math.max(S.profiel.doel,y[y.length-1])*1.05,pts=[];
+  for(var i=0;i<=S.profiel.jaren;i++)pts.push([i/S.profiel.jaren*(W-10)+5,H-8-(y[i*12]/mx)*(H-16)]);
+  var d=pts.map(function(q,i){return(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)}).join(' ');
+  var me=monthsElapsed()/(S.profiel.jaren*12),cx=Math.min(1,me)*(W-10)+5,cy=H-8-Math.min(1,totaal()/mx)*(H-16),gy=H-8-(S.profiel.doel/mx)*(H-16);
+  return'<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Schema richting het doel" style="margin:10px 0"><line x1="5" x2="'+(W-5)+'" y1="'+gy+'" y2="'+gy+'" stroke="#8A948F" stroke-dasharray="4 4"/><path d="'+d+'" fill="none" stroke="#1F6F5C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+cx+'" cy="'+cy+'" r="6" fill="#fff" stroke="#1B2B27" stroke-width="3"/></svg>'}
+
+function vCrypto(){
+  var m=S.markt,k=koop(),v=verkoop(),f=fase(),tot=totaal(),c=groepWaarde('crypto'),coins=c-S.potje,cp=tot?c/belegd()*100:0;
+  var ok='<svg width="20" height="20" viewBox="0 0 20 20" aria-label="Ja" role="img" style="flex-shrink:0"><circle cx="10" cy="10" r="10" fill="#1F6F5C"/><path d="M5.5 10.5l3 3 6-6.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var no='<svg width="20" height="20" viewBox="0 0 20 20" aria-label="Nee" role="img" style="flex-shrink:0"><circle cx="10" cy="10" r="9" fill="#fff" stroke="#8A948F" stroke-width="2"/><path d="M6.5 10h7" stroke="#8A948F" stroke-width="2" stroke-linecap="round"/></svg>';
+  var list=function(a){return a.map(function(i){return'<div style="display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:14px">'+(i.ok?ok:no)+'<span style="'+(i.ok?'':'color:#55625D')+'">'+esc(i.t)+'</span></div>'}).join('')};
+  var h='<div class="row" style="align-items:flex-start"><h1>Crypto-potje</h1><span class="pill amber" style="margin-top:6px"><i></i>'+f.n+'</span></div>';
+  h+='<div class="card"><div class="sub">Crypto totaal</div><div class="mid">'+eur(c)+' <span style="font-size:15px;font-weight:500;color:#55625D">· '+pct1(cp)+'% van je belegd vermogen</span></div><div class="bar tall mt"><div style="width:'+(c?coins/c*100:0)+'%"></div></div><div class="row sm mt"><span><b style="color:#1B2B27">'+eur(coins)+'</b> in coins</span><span><b style="color:#1B2B27">'+eur(S.potje)+'</b> in het potje</span></div><div class="sm mt">Doel in deze fase: '+f.doel+'% · plafond 33%'+(S.potje>0.1*tot?' · <b>potje is groter dan 10% van je vermogen</b>':'')+'</div></div>';
+  h+='<div class="card"><div class="row"><h2>Angst-index</h2><div style="font-size:22px;font-weight:700">'+(m.angst!=null?m.angst:'–')+' <span style="font-size:14px;font-weight:500;color:#55625D">'+(m.angst==null?'':m.angst<=25?'· extreme angst':m.angst<=45?'· angst':m.angst<=55?'· neutraal':m.angst<=75?'· hebzucht':'· extreme hebzucht')+'</span></div></div><div class="grad mt">'+(m.angst!=null?'<div class="dot" style="left:'+m.angst+'%"></div>':'')+'</div><div class="row sm mt"><span>Extreme angst</span><span>Extreme hebzucht</span></div><div class="sm">Koopzone: 25 of lager · verkoopzone: 75 of hoger · voorbeeldwaarden</div><div class="mt" style="display:flex;gap:8px"><input type="number" inputmode="numeric" min="0" max="100" id="angst" placeholder="0–100" value="'+(m.angst!=null?m.angst:'')+'" onchange="A.angst(this.value)"><button class="btn small ghost" onclick="A.haalAngst()">Haal op</button></div><div class="sm mt" id="angstmsg">'+(m.angstAuto?'Automatisch opgehaald.':'Vul zelf in (alternative.me/crypto/fear-and-greed-index) of tik op Haal op.')+'</div></div>';
+  h+='<div class="card"><div class="row"><h2>Marktcheck (wekelijks)</h2></div><div class="sm">Vink aan wat nu klopt.</div>';
+  [['btcOnderTop40','BTC ≥40% onder zijn top'],['btcOnder200','BTC onder 200-daags gemiddelde'],['btcBinnen10Top','BTC binnen 10% van zijn top'],['btcBoven2x200','BTC >2× boven 200-daags gemiddelde']].forEach(function(x){
+    h+='<label class="chk" style="padding:10px 0;border:0"><input type="checkbox" '+(m[x[0]]?'checked':'')+' onchange="A.markt(\''+x[0]+'\',this.checked)"><span>'+x[1]+'</span></label>'});
+  h+='</div>';
+  h+='<div class="card"><div class="row"><h2>Koop-score</h2><div style="font-size:22px;font-weight:700;color:#1F6F5C">'+k.score+' <span style="font-size:14px;font-weight:500;color:#55625D">van 4</span></div></div>'+list(k.items)+'</div>';
+  var cc=ccActie();
+  h+='<div class="card '+(cc.type==='koop'?'soft':'')+'"><div class="lbl" style="color:#14513F">Deze week</div><div style="margin-top:4px;font-size:16px;font-weight:700;line-height:1.35">'+esc(cc.tekst)+'</div></div>';
+  h+='<div class="card"><div class="row"><h2>Verkoop-score</h2><div style="font-size:14px;color:#55625D"><b style="color:#1B2B27">'+v.score+' van 4</b> · '+(v.score<2?'niets te doen':'actie')+'</div></div>'+list(v.items)+(v.score>=2?'<div class="sm mt">Kernpositie (ongeveer een kwart) blijft altijd staan.</div>':'')+'</div>';
+  h+='<details class="card"><summary>Per munt: onder top / ×3</summary>'+S.pos.filter(function(p){return p.groep==='crypto'}).map(function(p){return'<div class="mt"><b style="font-size:14px">'+esc(p.naam)+'</b> <span class="sm">'+eur(p.waarde)+'</span><div class="tog"><label><input type="checkbox" '+(m.munt50[p.id]?'checked':'')+' onchange="A.munt(\'munt50\',\''+p.id+'\',this.checked)">≥50% onder top</label><label><input type="checkbox" '+(m.munt3x[p.id]?'checked':'')+' onchange="A.munt(\'munt3x\',\''+p.id+'\',this.checked)">×3 sinds instap</label></div></div>'}).join('')+'</details>';
+  h+='<div class="sm">Drempels zijn voorbeelden en nog niet getoetst aan eerdere cycli. Altcoins daalden vaak 85–95%.</div>';
+  return h}
+
+function vRoken(){
+  var p=S.profiel,t=rookTelling(NOW()),val=t!==null?t:allowed(NOW()),al=allowed(NOW());
+  var h='<div><div class="sub">Richting rookvrij</div><h1>Roken</h1></div>';
+  h+='<div class="card"><div class="sub" style="text-align:center">Vandaag gerookt (doel: '+al+')</div><div class="step mt"><button aria-label="Een minder" onclick="A.rook(-1)">−</button><b id="rv">'+val+'</b><button aria-label="Een meer" onclick="A.rook(1)">+</button></div><div class="sm mt" style="text-align:center">'+(t===null?'Tik op − of + om vandaag vast te leggen.':'Vastgelegd.')+'</div></div>';
+  h+='<div class="card soft"><div class="lbl" style="color:#14513F">Bespaard deze maand</div><div class="mid">'+eur(bespaardMaand())+'</div><div class="sm" style="color:#14513F">Dat is geld dat je kunt inleggen als je aan het eind van de maand ruimte hebt.</div></div>';
+  var a=pISO(p.startDatum),b=pISO(p.rookStop),span=Math.max(1,(b-a)/86400000),x=Math.min(1,Math.max(0,(NOW()-a)/86400000/span));
+  h+='<div class="card"><b>Afbouw tot '+b.toLocaleDateString('nl-NL',{month:'long',year:'numeric'})+'</b><svg viewBox="0 0 320 90" width="100%" style="margin-top:8px" role="img" aria-label="Afbouwschema van '+p.rookBasis+' naar 0"><path d="M10 10 L310 80" stroke="#1F6F5C" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="'+(10+x*300)+'" cy="'+(10+x*70)+'" r="6" fill="#fff" stroke="#1B2B27" stroke-width="3"/></svg><div class="row sm"><span>'+p.rookBasis+' per dag</span><span>0 per dag</span></div></div>';
+  var k=simulate(0),h0=k[k.length-1];
+  h+='<div class="card"><b>Wat als ik later stop?</b><div class="sm mt">Elke maand later kost je ongeveer '+eur((h0-simulate(1)[k.length-1]))+' aan eindbedrag.</div><input type="range" min="0" max="12" value="0" id="lt" style="width:100%;margin-top:12px;accent-color:#1F6F5C" oninput="A.later(this.value)"><div class="row mt"><span class="sm" id="ltm">Stop op schema</span><b id="ltv">'+eur(h0)+'</b></div></div>';
+  return h}
+
+function vMaandcheck(){
+  var key=mKey(NOW()),cur=S.checks[key],opts=[['ruim','Ruim: 100 of meer over'],['precies','Precies: 50–100 over'],['krap','Krap: 0–50 over'],['min','Min: ik moest bijleggen'],['weet','Weet ik niet zeker']];
+  var h='<div><div class="sub">Eind van de maand</div><h1>Maandcheck</h1></div><div class="card"><b>Hoeveel houd je over na al je vaste lasten en je inleg?</b><div class="sm mt">Kijk op je rekening, niet op papier.</div></div><div class="card list">';
+  opts.forEach(function(o){h+='<label class="opt"><input type="radio" name="mc" '+(cur&&cur.o===o[0]?'checked':'')+' onchange="A.check(\''+o[0]+'\')">'+o[1]+'</label>'});
+  h+='</div>';
+  if(cur){var adv={ruim:['Er is ruimte. Overweeg volgende maand €50 extra in te leggen.',50],precies:['Precies goed. Houd je inleg zoals gepland.',0],krap:['Het is krap maar werkt. Houd je inleg gelijk en let op leefgeld.',0],min:['Je legt iets te veel in. Zet volgende maand €50 minder in en kijk waar het lekt.',-50],weet:['Geen probleem. Kijk volgende maand nog eens, noteer dan je saldo op de 1e en op de laatste.',0]}[cur.o];
+    h+='<div class="card soft"><div class="lbl" style="color:#14513F">Advies</div><div style="margin-top:4px;font-weight:700">'+adv[0]+'</div>'+(adv[1]!==0?'<button class="btn mt2" onclick="A.delta('+adv[1]+')">Pas inleg aan met '+(adv[1]>0?'+':'')+adv[1]+'</button>':'')+'<div class="sm mt">Huidige aanpassing: '+(S.profiel.inlegDelta>=0?'+':'')+S.profiel.inlegDelta+' per maand.</div></div>'}
+  var last=Object.keys(S.checks).sort().slice(-3);
+  if(last.length)h+='<div class="sm">Laatste maanden: '+last.map(function(k){return k+' '+S.checks[k].o}).join(' · ')+'</div>';
+  return h}
+
+function vStanden(){
+  var h='<div><a class="sub" href="#meters">‹ Terug</a><h1>Standen</h1></div><div class="card"><div class="sm">Werk bij op de 1e van de maand of na een aankoop. Waarde in euro, en je doel in % van je belegd vermogen.</div>'
+  +'<div class="prow" style="font-weight:700;font-size:12px;color:#55625D"><span>Positie</span><span>Waarde €</span><span>Doel %</span></div>';
+  S.pos.forEach(function(p){h+='<div class="prow"><span>'+esc(p.naam)+'</span><input type="text" inputmode="decimal" value="'+p.waarde+'" onchange="A.pos(\''+p.id+'\',\'waarde\',this.value)"><input type="text" inputmode="decimal" value="'+p.doelPct+'" onchange="A.pos(\''+p.id+'\',\'doelPct\',this.value)"></div>'});
+  h+='</div><div class="card"><label class="f" style="margin:0">Crypto-potje (cash op Bitvavo of spaarrekening)</label><input type="text" inputmode="decimal" value="'+S.potje+'" onchange="A.val(\'potje\',this.value)"><label class="f">Eigen buffer</label><input type="text" inputmode="decimal" value="'+S.buffer+'" onchange="A.val(\'buffer\',this.value)"></div><a class="btn" href="#vandaag">Klaar</a>';
+  return h}
+
+function vInstellingen(){
+  var p=S.profiel;
+  var f=function(k,l,t){return'<label class="f">'+l+'</label><input type="'+(t||'text')+'" '+(t==='date'||t==='text'&&k==='naam'?'':'inputmode="decimal" ')+'id="s_'+k+'" value="'+esc(p[k])+'">'};
+  var h='<div><a class="sub" href="#vandaag">‹ Terug</a><h1>Instellingen</h1></div><div class="card">'+f('naam','Naam')+f('startDatum','Startdatum','date')+f('startVermogen','Startvermogen (€)')+f('doel','Doelbedrag (€)')+f('jaren','Aantal jaren')+f('rendement','Verwacht rendement per jaar (%)')+'</div>'
+  +'<div class="card">'+f('inlegBasis','Inleg per maand nu (€)')+f('inlegNaRook','Inleg per maand na stoppen (€)')+f('rookStop','Rookvrij streefdatum','date')+f('bufferDoel','Buffer doel (€)')+f('bufferMaand','Buffer per maand (€)')+f('potje','Crypto-potje per maand (€)')+f('potjeNa','Crypto-potje na stoppen (€)')+'</div>'
+  +'<div class="card">'+f('rookBasis','Sigaretten per dag (nulmeting)')+f('pakjesprijs','Prijs per pakje (€)')+f('drawdown','Brief-grens: daling onder hoogste punt (%)')+'<label class="f">Brief aan jezelf</label><textarea id="s_brief">'+esc(S.brief)+'</textarea></div>'
+  +'<button class="btn" onclick="A.settings()">Opslaan</button>'
+  +'<div class="card"><b>Back-up</b><div class="sm mt">Je gegevens staan alleen op deze telefoon. Maak af en toe een back-up.</div><div class="mt" style="display:flex;gap:8px"><button class="btn small ghost" onclick="A.export()">Back-up maken</button><label class="btn small ghost" style="cursor:pointer">Herstellen<input type="file" accept=".json,application/json" style="display:none" onchange="A.import(this)"></label></div></div>'
+  +'<button class="btn ghost" onclick="A.reset()">Alles terugzetten naar begin</button><div class="sm">Versie 1 · alleen informatie en eigen planning, geen financieel advies.</div>';
+  return h}
+
+/* ---------- acties ---------- */
+var A={
+ ob:function(){var pl=ensurePlan();pl.ob=!pl.ob;save();render()},
+ week:function(i){var pl=ensurePlan(),w=pl.weken[i];
+  if(!w.gedaan){if(w.t==='fonds'){var k=fondsKeuze(pl,i).p;w.doel=k.id;k.waarde+=w.b}else if(w.t==='buffer')S.buffer+=w.b;else S.potje+=w.b;w.gedaan=true}
+  else{if(w.t==='fonds'){var q=posById(w.doel);if(q)q.waarde-=w.b}else if(w.t==='buffer')S.buffer-=w.b;else S.potje-=w.b;w.gedaan=false;w.doel=w.t==='fonds'?null:w.doel}
+  save();render()},
+ cc:function(i){var pl=ensurePlan(),w=pl.weken[i];
+  if(!w.cc||!w.cc.gedaan){var a=ccActie();if(a.type==='koop'){var q=posById(a.doel);q.waarde+=a.bedrag;S.potje-=a.bedrag;w.cc={gedaan:true,type:'koop',bedrag:a.bedrag,doel:a.doel,tekst:a.tekst}}
+   else if(a.type==='verkoop'){var left=a.bedrag,coins=S.pos.filter(function(p){return p.groep==='crypto'&&p.waarde>0}).sort(function(x,y){return y.waarde-x.waarde});
+     var tc=coins.reduce(function(s,c){return s+c.waarde},0),taken=[];coins.forEach(function(c){var t=Math.min(c.waarde,a.bedrag*c.waarde/tc);c.waarde-=t;taken.push([c.id,t])});
+     w.cc={gedaan:true,type:'verkoop',bedrag:a.bedrag,genomen:taken,tekst:a.tekst}}}
+  else{var c=w.cc;if(c.type==='koop'){posById(c.doel).waarde-=c.bedrag;S.potje+=c.bedrag}else if(c.genomen){c.genomen.forEach(function(g){posById(g[0]).waarde+=g[1]})}w.cc=null}
+  save();render()},
+ angst:function(v){var n=num(v,null);S.markt.angst=n===null?null:Math.max(0,Math.min(100,Math.round(n)));S.markt.angstAuto=false;save();render()},
+ haalAngst:function(){var el=document.getElementById('angstmsg');if(el)el.textContent='Ophalen…';
+  var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},6000);
+  fetch('https://api.alternative.me/fng/?limit=1',ctl?{signal:ctl.signal}:{}).then(function(r){return r.json()}).then(function(j){clearTimeout(tm);var v=parseInt(j.data[0].value,10);if(!isFinite(v))throw 0;S.markt.angst=v;S.markt.angstAuto=true;save();render()})
+  .catch(function(){clearTimeout(tm);var e=document.getElementById('angstmsg');if(e)e.textContent='Ophalen lukt nu niet. Vul het getal zelf in.'})},
+ markt:function(k,v){S.markt[k]=!!v;save();render()},
+ munt:function(t,id,v){S.markt[t][id]=!!v;save();render()},
+ rook:function(d){var k=iso(NOW()),cur=S.rook[k]!==undefined?S.rook[k]:allowed(NOW());S.rook[k]=Math.max(0,cur+d);save();render()},
+ later:function(v){v=parseInt(v,10);var y=simulate(v),h0=simulate(0);var e=document.getElementById('ltm'),f=document.getElementById('ltv');
+  if(e)e.textContent=v===0?'Stop op schema':'Stop '+v+' mnd later: '+eur(h0[h0.length-1]-y[y.length-1])+' minder';if(f)f.textContent=eur(y[y.length-1])},
+ check:function(o){S.checks[mKey(NOW())]={o:o};save();render()},
+ delta:function(d){S.profiel.inlegDelta=(S.profiel.inlegDelta||0)+d;var key=mKey(NOW()),nm=new Date(NOW().getFullYear(),NOW().getMonth()+1,1);delete S.maanden[mKey(nm)];save();render()},
+ pos:function(id,f,v){var p=posById(id);p[f]=Math.max(0,num(v,p[f]));save();render()},
+ val:function(f,v){S[f]=Math.max(0,num(v,S[f]));save();render()},
+ settings:function(){var p=S.profiel,txt=['naam','startDatum','rookStop'];
+  Object.keys(p).forEach(function(k){var el=document.getElementById('s_'+k);if(!el)return;p[k]=txt.indexOf(k)>=0?el.value:num(el.value,p[k])});
+  S.brief=document.getElementById('s_brief').value;delete S.maanden[mKey(NOW())];save();location.hash='#vandaag'},
+ export:function(){var b=new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='100-backup-'+iso(NOW())+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)},
+ import:function(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o.profiel||!o.pos)throw 0;S=migrate(o);save();location.hash='#vandaag';render()}catch(e){alert('Dit bestand kon ik niet lezen.')}};r.readAsText(f)},
+ reset:function(){if(confirm('Alles terugzetten naar het begin? Je gegevens op deze telefoon worden gewist.')){S=seed();save();location.hash='#vandaag';render()}}
+};
+
+/* ---------- router ---------- */
+var V={vandaag:vVandaag,meters:vMeters,opdracht:vOpdracht,crypto:vCrypto,roken:vRoken,maandcheck:vMaandcheck,standen:vStanden,instellingen:vInstellingen};
+function render(){
+  var r=(location.hash||'#vandaag').slice(1);if(!V[r])r='vandaag';
+  var tot=totaal();if(tot>S.hoogste)S.hoogste=tot;
+  try{ensurePlan();document.getElementById('app').innerHTML=V[r]();}catch(e){document.getElementById('app').innerHTML='<div class="card">Er ging iets mis: '+esc(e.message)+'</div>';console.error(e)}
+  document.getElementById('nav').innerHTML=nav(r);save();pushWidget();window.scrollTo(0,0)}
+window.addEventListener('hashchange',render);
+render();
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(function(){});
+</script>
+</body>
+</html>
